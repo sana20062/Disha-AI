@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROBOTIC - Cybernetic Interface</title>
+  <!-- Google Fonts: Orbitron, Space Grotesk, Share Tech Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <!-- Style Sheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 3D WebGL Canvas -->
+  <canvas id="webgl-canvas"></canvas>
+
+  <!-- Ambient Scanlines & Cyber Overlay Grid -->
+  <div class="cyber-overlay"></div>
+  <div class="scanlines"></div>
+
+  <!-- Global Custom Cursor -->
+  <div class="custom-cursor"></div>
+  <div class="custom-cursor-dot"></div>
+
+  <!-- Header / Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="navbar-logo">
+      <div class="logo-icon-wrapper">
+        <svg viewBox="0 0 100 100" class="logo-icon">
+          <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="4" fill="none" />
+          <path d="M50,15 A35,35 0 0,1 85,50 A35,35 0 0,1 50,85 A35,35 0 0,1 15,50" stroke="currentColor" stroke-width="6" stroke-dasharray="10 15" fill="none" />
+          <polygon points="50,35 63,57 37,57" fill="currentColor" />
+        </svg>
+      </div>
+      <span class="logo-text">IGNITE X</span>
+    </div>
+    <nav class="nav-links" id="nav-links">
+      <a href="#hero" class="nav-item active">Home</a>
+      <a href="#ai-tutor" class="nav-item">AI Tutor</a>
+      <a href="#virtual-labs" class="nav-item">Virtual Labs</a>
+      <a href="#3d-learning" class="nav-item">3D Learning</a>
+      <a href="#assessments" class="nav-item">Assessment Center</a>
+      <a href="#teacher-analytics" class="nav-item">Teacher Analytics</a>
+      <a href="#smart-classroom" class="nav-item">Smart Classroom</a>
+      <a href="#contact" class="nav-item">Contact</a>
+    </nav>
+    <div class="navbar-action">
+      <button class="nav-btn" onclick="document.getElementById('initialization').scrollIntoView({behavior: 'smooth'})">
+        <span>INITIALIZE</span>
+        <i data-lucide="arrow-right"></i>
+      </button>
+      <button class="mobile-menu-btn" id="mobile-menu-btn">
+        <i data-lucide="menu"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Side Indicator Elements -->
+  <div class="hud-sidebar-left">
+    <div class="hud-line"></div>
+    <div class="hud-circuit-line">
+      <svg width="60" height="200" viewBox="0 0 60 200" fill="none">
+        <path d="M10,10 L10,80 L35,110 L35,160 M35,110 L10,130" stroke="var(--cyan-glow)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M50,20 L50,60 L20,95 L20,150 L40,175" stroke="var(--red-glow)" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="10" cy="10" r="4" fill="var(--cyan-glow)" />
+        <circle cx="50" cy="20" r="4" fill="var(--red-glow)" />
+        <circle cx="35" cy="160" r="4" fill="var(--cyan-glow)" />
+        <circle cx="40" cy="175" r="4" fill="var(--red-glow)" />
+      </svg>
+    </div>
+    <div class="hud-status">SYSTEMS: ACTIVE</div>
+  </div>
+
+  <div class="hud-sidebar-right">
+    <div class="segmented-bar">
+      <div class="bar-segment cyan"></div>
+      <div class="bar-segment cyan"></div>
+      <div class="bar-segment cyan"></div>
+      <div class="bar-segment red"></div>
+      <div class="bar-segment red"></div>
+    </div>
+    <div class="hud-circuit-line">
+      <svg width="60" height="200" viewBox="0 0 60 200" fill="none">
+        <path d="M50,10 L50,80 L25,110 L25,160" stroke="var(--red-glow)" stroke-width="2" stroke-linecap="round"/>
+        <path d="M10,25 L10,70 L40,105 L40,180" stroke="var(--cyan-glow)" stroke-width="2" stroke-linecap="round"/>
+        <circle cx="50" cy="10" r="4" fill="var(--red-glow)" />
+        <circle cx="10" cy="25" r="4" fill="var(--cyan-glow)" />
+        <circle cx="25" cy="160" r="4" fill="var(--red-glow)" />
+        <circle cx="40" cy="180" r="4" fill="var(--cyan-glow)" />
+      </svg>
+    </div>
+    <div class="hud-coordinates">X: 104.92 / Y: 29.58</div>
+  </div>
+
+  <!-- Scroll Container -->
+  <main class="scroll-container">
+
+    <!-- Section 1: Terminal Initialization Sequence (Boot) -->
+    <section class="section terminal-section" id="initialization">
+      <div class="terminal-container">
+        <div class="terminal-header">
+          <div class="terminal-buttons">
+            <span class="t-btn close"></span>
+            <span class="t-btn minimize"></span>
+            <span class="t-btn expand"></span>
+          </div>
+          <span class="terminal-title">BOOT_SEQ_0.9X_INIT</span>
+        </div>
+        <div class="terminal-body" id="terminal-body">
+          <!-- Lines will be dynamically typed via JS -->
+          <div class="terminal-line-input" style="display: none;">
+            <span class="prompt">></span>
+            <input type="text" id="terminal-input" placeholder="Type command here..." autocomplete="off">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Hero -->
+    <section class="section hero" id="hero">
+      <div class="hero-content">
+        <div class="hero-subtitle-wrapper">
+          <span class="cyber-badge">PROTOTYPE V.09-X</span>
+          <span class="pulse-dot"></span>
+        </div>
+        <h1 class="hero-title" data-text="ROBOTIC">ROBOTIC</h1>
+        <p class="hero-desc">
+          Integrating high-density neural synapses, cybernetic quantum processing units, and state-of-the-art bio-mechanical frameworks. Move scrollwheel to initiate integration sequence.
+        </p>
+        <div class="hero-actions">
+          <button class="cyber-btn primary-btn" onclick="document.querySelector('.horizontal-scroll-container').scrollIntoView({behavior: 'smooth'})">
+            <span class="btn-glitch-bg"></span>
+            <span class="btn-label">EXPLORE SPECS</span>
+          </button>
+          <button class="cyber-btn secondary-btn" onclick="document.getElementById('calibration').scrollIntoView({behavior: 'smooth'})">
+            <span class="btn-label">DIAGNOSTICS</span>
+          </button>
+        </div>
+      </div>
+      
+      <!-- Interactive Hologram Panel inside Hero -->
+      <div class="hero-interactive-panel">
+        <div class="panel-border-glow"></div>
+        <div class="panel-header">
+          <span class="panel-title">// CORE_DIAGNOSTIC.EXE</span>
+          <div class="panel-dots">
+            <span class="dot"></span>
+            <span class="dot"></span>
+            <span class="dot"></span>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="cyborg-image-container">
+            <img src="cyber_robot.png" alt="Cybernetic Cyborg Profile" class="cyborg-img">
+            <div class="scan-bar"></div>
+            <div class="cyber-corners">
+              <div class="corner top-left"></div>
+              <div class="corner top-right"></div>
+              <div class="corner bottom-left"></div>
+              <div class="corner bottom-right"></div>
+            </div>
+          </div>
+          <div class="diagnostic-stats">
+            <div class="stat-row">
+              <span class="stat-label">AI SYNCED</span>
+              <span class="stat-value text-cyan">99.8%</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">CORE TEMP</span>
+              <span class="stat-value text-red">42.5°C</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">GRID LOAD</span>
+              <span class="stat-value text-cyan">14.2 GW</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: AI Tutor -->
+    <section class="section ai-tutor-section" id="ai-tutor">
+      <div class="tutor-container">
+        <div class="tutor-header">
+          <h2 class="tutor-title">AI Tutor — Your Personal Intelligent Learning Assistant</h2>
+          <div class="tutor-status"><span class="status-dot"></span> ONLINE</div>
+        </div>
+        
+        <div class="tutor-grid">
+          <!-- Left: History Panel -->
+          <div class="tutor-panel history-panel">
+            <h3 class="panel-heading">Recent Sessions</h3>
+            <div class="history-list">
+              <div class="history-item active">
+                <i data-lucide="message-square"></i>
+                <div class="history-text">
+                  <span class="history-title">Quantum Physics 101</span>
+                  <span class="history-date">Today, 10:45 AM</span>
+                </div>
+              </div>
+              <div class="history-item">
+                <i data-lucide="message-square"></i>
+                <div class="history-text">
+                  <span class="history-title">Calculus: Integrals</span>
+                  <span class="history-date">Yesterday</span>
+                </div>
+              </div>
+              <div class="history-item">
+                <i data-lucide="message-square"></i>
+                <div class="history-text">
+                  <span class="history-title">World History Review</span>
+                  <span class="history-date">May 18</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Middle: Chat Interface -->
+          <div class="tutor-panel chat-panel">
+            <div class="chat-window" id="chat-window">
+              <div class="chat-message ai-message">
+                <div class="msg-avatar"><img src="cyber_robot.png" alt="AI"></div>
+                <div class="msg-bubble">
+                  <p>Hello! I am your AI Tutor. I'm fully synchronized and ready to assist you with your learning goals today. We were discussing Quantum Physics earlier. Would you like to continue?</p>
+                </div>
+              </div>
+              <div class="chat-message user-message">
+                <div class="msg-bubble">
+                  <p>Yes, can you explain quantum entanglement simply?</p>
+                </div>
+              </div>
+              <div class="chat-message ai-message">
+                <div class="msg-avatar"><img src="cyber_robot.png" alt="AI"></div>
+                <div class="msg-bubble">
+                  <p>Imagine two coins that are magically linked. No matter how far apart they are—even on opposite sides of the universe—if you flip one and it lands on heads, the other one will instantly land on tails. In quantum physics, particles can become linked like this. When you measure the state of one, you instantly know the state of the other, defying the normal rules of space and time!</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="chat-input-area">
+              <div class="suggested-questions">
+                <button class="sq-btn">What is superposition?</button>
+                <button class="sq-btn">Show me a math example</button>
+              </div>
+              <div class="input-wrapper">
+                <button class="voice-btn" title="Voice Input"><i data-lucide="mic"></i></button>
+                <input type="text" id="tutor-input" placeholder="Ask anything..." autocomplete="off">
+                <button class="send-btn" id="tutor-send"><i data-lucide="send"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Avatar & Subject -->
+          <div class="tutor-panel profile-panel">
+            <div class="avatar-card">
+              <div class="avatar-glow-ring">
+                <img src="cyber_robot.png" alt="AI Tutor Avatar" class="avatar-img">
+              </div>
+              <h3 class="avatar-name">Tutor Prime V2</h3>
+              <p class="avatar-role">Adaptive Learning AI</p>
+            </div>
+            
+            <div class="subject-selector">
+              <label for="subject-select">Current Subject:</label>
+              <div class="select-wrapper">
+                <select id="subject-select">
+                  <option value="physics" selected>Quantum Physics</option>
+                  <option value="math">Advanced Mathematics</option>
+                  <option value="history">World History</option>
+                  <option value="compsci">Computer Science</option>
+                </select>
+                <i data-lucide="chevron-down" class="select-icon"></i>
+              </div>
+            </div>
+            
+            <div class="tutor-stats">
+              <div class="stat-mini">
+                <span class="label">Accuracy</span>
+                <span class="val text-cyan">99.9%</span>
+              </div>
+              <div class="stat-mini">
+                <span class="label">Response</span>
+                <span class="val text-cyan">12ms</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Virtual STEM Laboratories -->
+    <section class="section virtual-labs-section" id="virtual-labs">
+      <div class="labs-container">
+        <div class="labs-header text-center">
+          <h2 class="section-title">Virtual STEM Laboratories</h2>
+          <p class="section-desc">Perform experiments, simulations, and practical learning in immersive virtual environments.</p>
+        </div>
+        
+        <div class="labs-grid">
+          <!-- Card 1: Physics -->
+          <div class="lab-card scroll-reveal" data-lab="physics">
+            <div class="lab-icon-wrapper">
+              <i data-lucide="atom" class="lab-icon neon-cyan"></i>
+            </div>
+            <h3 class="lab-title">Physics Laboratory</h3>
+            <p class="lab-desc">Explore mechanics, motion, electricity, optics, and energy simulations.</p>
+            <div class="lab-actions">
+              <button class="btn-primary lab-open-btn"><i data-lucide="play"></i> Launch Experiment</button>
+              <button class="btn-secondary lab-open-btn"><i data-lucide="monitor"></i> Open Simulation</button>
+              <button class="btn-ghost lab-open-btn">Learn More</button>
+            </div>
+          </div>
+
+          <!-- Card 2: Chemistry -->
+          <div class="lab-card scroll-reveal" data-lab="chemistry">
+            <div class="lab-icon-wrapper">
+              <i data-lucide="flask-conical" class="lab-icon neon-purple"></i>
+            </div>
+            <h3 class="lab-title">Chemistry Laboratory</h3>
+            <p class="lab-desc">Perform virtual chemical reactions and molecular experiments safely.</p>
+            <div class="lab-actions">
+              <button class="btn-primary lab-open-btn"><i data-lucide="flask-round"></i> Start Reaction</button>
+              <button class="btn-secondary lab-open-btn"><i data-lucide="microscope"></i> Open Lab</button>
+              <button class="btn-ghost lab-open-btn">Learn More</button>
+            </div>
+          </div>
+
+          <!-- Card 3: Biology -->
+          <div class="lab-card scroll-reveal" data-lab="biology">
+            <div class="lab-icon-wrapper">
+              <i data-lucide="dna" class="lab-icon neon-cyan"></i>
+            </div>
+            <h3 class="lab-title">Biology Laboratory</h3>
+            <p class="lab-desc">Study cells, anatomy, genetics, and biological systems through interactive models.</p>
+            <div class="lab-actions">
+              <button class="btn-primary lab-open-btn"><i data-lucide="scan"></i> Explore Specimens</button>
+              <button class="btn-secondary lab-open-btn"><i data-lucide="activity"></i> Open Simulation</button>
+              <button class="btn-ghost lab-open-btn">Learn More</button>
+            </div>
+          </div>
+
+          <!-- Card 4: Electronics -->
+          <div class="lab-card scroll-reveal" data-lab="electronics">
+            <div class="lab-icon-wrapper">
+              <i data-lucide="cpu" class="lab-icon neon-purple"></i>
+            </div>
+            <h3 class="lab-title">Electronics Laboratory</h3>
+            <p class="lab-desc">Build and test virtual circuits, sensors, robotics, and embedded systems.</p>
+            <div class="lab-actions">
+              <button class="btn-primary lab-open-btn"><i data-lucide="zap"></i> Build Circuit</button>
+              <button class="btn-secondary lab-open-btn"><i data-lucide="power"></i> Open Simulator</button>
+              <button class="btn-ghost lab-open-btn">Learn More</button>
+            </div>
+          </div>
+        <!-- Card 5: Robotics Innovation Lab (Featured) -->
+          <div class="lab-card featured-lab-card scroll-reveal" data-lab="robotics">
+            
+            <div class="robotics-preview-area" id="three-robotics-container">
+              <!-- Three.js Canvas will be injected here -->
+            </div>
+
+            <div class="lab-content-wrapper">
+              <div class="lab-icon-wrapper">
+                <i data-lucide="bot" class="lab-icon neon-cyan"></i>
+              </div>
+              <h3 class="lab-title">Robotics Innovation Lab</h3>
+              <p class="lab-desc">Design, simulate, and program autonomous robotics, robotic arms, drone swarms, and AI-powered humanoid agents.</p>
+              <div class="lab-actions horizontal-actions">
+                <button class="btn-primary lab-open-btn"><i data-lucide="hammer"></i> Build Robot</button>
+                <button class="btn-secondary lab-open-btn"><i data-lucide="monitor-play"></i> Open Robotics Simulator</button>
+                <button class="btn-secondary lab-open-btn"><i data-lucide="navigation"></i> Run AI Navigation</button>
+                <button class="btn-secondary lab-open-btn"><i data-lucide="radar"></i> Sensor Analysis</button>
+                <button class="btn-ghost lab-open-btn"><i data-lucide="box"></i> View 3D Model</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- 3D Air Learning Environment Section -->
+    <section id="3d-learning" class="section-container air-learning-section">
+      <div class="content-wrapper">
+        <h2 class="section-title neon-text scroll-reveal">3D Air Learning Environment</h2>
+        <p class="section-subtitle scroll-reveal">Explore knowledge through immersive holographic visualization.</p>
+
+        <div class="air-learning-grid">
+          
+          <!-- Module 1: Anatomy -->
+          <div class="air-module scroll-reveal" id="air-anatomy">
+            <div class="air-canvas-container" id="canvas-anatomy"></div>
+            <div class="air-ui-overlay">
+              <h3>Human Anatomy Hologram</h3>
+              <p>Rotating body • Glowing organs • Vital signs</p>
+              <div class="air-actions">
+                <button class="btn-ghost module-explore-btn" data-module="anatomy"><i data-lucide="scan"></i> Scan</button>
+              </div>
+            </div>
+            <div class="floating-panel panel-left">Heart Rate: 72 BPM</div>
+            <div class="floating-panel panel-right">Systems Nominal</div>
+          </div>
+
+          <!-- Module 2: Solar System -->
+          <div class="air-module scroll-reveal" id="air-solar">
+            <div class="air-canvas-container" id="canvas-solar"></div>
+            <div class="air-ui-overlay">
+              <h3>Solar System Projection</h3>
+              <p>Orbiting planets • Dynamic rotation • Neon trails</p>
+              <div class="air-actions">
+                <button class="btn-ghost module-explore-btn" data-module="solar"><i data-lucide="sun"></i> Orbit</button>
+              </div>
+            </div>
+            <div class="floating-panel panel-left">Velocity: 29.8 km/s</div>
+            <div class="floating-panel panel-right">Gravity: 1G</div>
+          </div>
+
+          <!-- Module 3: Molecular Chamber -->
+          <div class="air-module scroll-reveal" id="air-molecular">
+            <div class="air-canvas-container" id="canvas-molecular"></div>
+            <div class="air-ui-overlay">
+              <h3>Molecular Hologram Chamber</h3>
+              <p>Floating molecules • Bond animations • Energy pulses</p>
+              <div class="air-actions">
+                <button class="btn-ghost module-explore-btn" data-module="molecular"><i data-lucide="atom"></i> Bond</button>
+              </div>
+            </div>
+            <div class="floating-panel panel-left">Covalent Bonds</div>
+            <div class="floating-panel panel-right">Stability: 99%</div>
+          </div>
+
+          <!-- Module 4: Robotics Core -->
+          <div class="air-module scroll-reveal" id="air-robotics">
+            <div class="air-canvas-container" id="canvas-engineering"></div>
+            <div class="air-ui-overlay">
+              <h3>Robotics Engineering Core</h3>
+              <p>Rotating gears • Energy core • Neural net visual</p>
+              <div class="air-actions">
+                <button class="btn-ghost module-explore-btn" data-module="engineering"><i data-lucide="cpu"></i> Engage</button>
+              </div>
+            </div>
+            <div class="floating-panel panel-left">Torque: High</div>
+            <div class="floating-panel panel-right">AI Synced</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Smart Assessment Center Section -->
+    <section id="assessments" class="section-container">
+      <div class="content-wrapper">
+        <h2 class="section-title neon-text scroll-reveal">Smart Assessment Center</h2>
+        <p class="section-subtitle scroll-reveal">Assignments, examinations, progress tracking and AI-powered evaluations.</p>
+
+        <div class="dashboard-grid">
+          
+          <!-- 1. Assignments Panel -->
+          <div class="dash-panel span-2 scroll-reveal">
+            <div class="dash-header">
+              <h3><i data-lucide="clipboard-list"></i> Pending Assignments</h3>
+            </div>
+            <div class="assignment-list">
+              <div class="assignment-card pending">
+                <div class="assign-info">
+                  <h4>Quantum Mechanics Problem Set</h4>
+                  <span>Due: Tomorrow, 11:59 PM</span>
+                </div>
+                <div class="assign-status text-red">Pending</div>
+              </div>
+              <div class="assignment-card pending">
+                <div class="assign-info">
+                  <h4>Organic Chemistry Lab Report</h4>
+                  <span>Due: Friday, 5:00 PM</span>
+                </div>
+                <div class="assign-status text-red">Pending</div>
+              </div>
+              <div class="assignment-card submitted">
+                <div class="assign-info">
+                  <h4>Calculus III Integration Assignment</h4>
+                  <span>Submitted: Yesterday</span>
+                </div>
+                <div class="assign-status text-cyan">Graded: 95/100</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Active Assessments -->
+          <div class="dash-panel span-2 scroll-reveal">
+            <div class="dash-header">
+              <h3><i data-lucide="timer"></i> Active Examinations</h3>
+            </div>
+            <div class="exam-grid">
+              <div class="exam-card">
+                <i data-lucide="atom" class="neon-cyan"></i>
+                <h4>Physics Test</h4>
+                <p>Duration: 45 Mins | Difficulty: Hard</p>
+                <button class="btn-primary btn-small">Start Assessment</button>
+              </div>
+              <div class="exam-card">
+                <i data-lucide="flask-conical" class="neon-purple"></i>
+                <h4>Chemistry Quiz</h4>
+                <p>Duration: 20 Mins | Difficulty: Medium</p>
+                <button class="btn-primary btn-small">Start Assessment</button>
+              </div>
+              <div class="exam-card">
+                <i data-lucide="dna" class="text-green"></i>
+                <h4>Biology Assessment</h4>
+                <p>Duration: 30 Mins | Difficulty: Medium</p>
+                <button class="btn-primary btn-small">Start Assessment</button>
+              </div>
+              <div class="exam-card">
+                <i data-lucide="calculator" class="text-yellow"></i>
+                <h4>Math Examination</h4>
+                <p>Duration: 60 Mins | Difficulty: Expert</p>
+                <button class="btn-primary btn-small">Start Assessment</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. AI Quiz Generator -->
+          <div class="dash-panel span-1 scroll-reveal">
+            <div class="dash-header">
+              <h3><i data-lucide="sparkles"></i> AI Quiz Generator</h3>
+            </div>
+            <div class="quiz-generator">
+              <label>Subject</label>
+              <select class="cyber-select">
+                <option>Astrophysics</option>
+                <option>Genetics</option>
+                <option>Data Structures</option>
+              </select>
+              <label>Difficulty</label>
+              <select class="cyber-select">
+                <option>Adaptive (AI)</option>
+                <option>Beginner</option>
+                <option>Advanced</option>
+              </select>
+              <button class="btn-primary generate-quiz-btn w-100" id="generate-quiz-btn"><i data-lucide="zap"></i> Generate Quiz</button>
+              <div class="quiz-simulation-box" id="quiz-sim-box">
+                <p class="text-cyan">// Awaiting generation parameters...</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Student Performance Dashboard -->
+          <div class="dash-panel span-1 scroll-reveal">
+            <div class="dash-header">
+              <h3><i data-lucide="trending-up"></i> Performance</h3>
+            </div>
+            <div class="perf-metrics">
+              <div class="metric">
+                <span class="metric-val text-cyan">92%</span>
+                <span class="metric-label">Average Score</span>
+              </div>
+              <div class="metric">
+                <span class="metric-val text-purple">88%</span>
+                <span class="metric-label">Completion Rate</span>
+              </div>
+              <div class="metric">
+                <span class="metric-val text-green">100%</span>
+                <span class="metric-label">Attendance</span>
+              </div>
+            </div>
+            <div class="progress-wrapper mt-20">
+              <div class="progress-header"><span>Overall Learning Progress</span><span>90%</span></div>
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill cyan" style="width: 90%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Learning Analytics -->
+          <div class="dash-panel span-2 scroll-reveal">
+            <div class="dash-header">
+              <h3><i data-lucide="bar-chart-2"></i> Learning Analytics</h3>
+            </div>
+            <div class="analytics-bars">
+              <div class="bar-row">
+                <span>Physics</span>
+                <div class="bar-track"><div class="bar-fill purple" style="width: 95%;"></div></div>
+                <span>95%</span>
+              </div>
+              <div class="bar-row">
+                <span>Chemistry</span>
+                <div class="bar-track"><div class="bar-fill cyan" style="width: 82%;"></div></div>
+                <span>82%</span>
+              </div>
+              <div class="bar-row">
+                <span>Mathematics</span>
+                <div class="bar-track"><div class="bar-fill red" style="width: 65%;"></div></div>
+                <span>65%</span>
+              </div>
+            </div>
+            <div class="topic-indicators mt-20">
+              <div class="strong-topics"><i data-lucide="arrow-up-circle" class="text-green"></i> <strong>Strong:</strong> Thermodynamics, Integration</div>
+              <div class="weak-topics"><i data-lucide="arrow-down-circle" class="text-red"></i> <strong>Needs Work:</strong> Linear Algebra, Stoichiometry</div>
+            </div>
+          </div>
+
+          <!-- 6. Teacher Feedback Panel -->
+          <div class="dash-panel span-2 scroll-reveal">
+            <div class="dash-header">
+              <h3><i data-lucide="message-square"></i> Teacher Feedback</h3>
+            </div>
+            <div class="feedback-card">
+              <div class="feedback-avatar"><img src="assets/media__1779355284467.jpg" alt="Teacher"></div>
+              <div class="feedback-content">
+                <h4>Dr. Emily Chen</h4>
+                <p>"Excellent progress on the Quantum Mechanics module. I've noticed you are struggling slightly with Matrix Transformations in Math. I've assigned an AI Tutor session to help you practice. Keep up the great work!"</p>
+                <div class="feedback-tags">
+                  <span class="tag">Recommendation</span>
+                  <span class="tag">AI Tutor Assigned</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Virtual Smart Classroom Ecosystem -->
+    <div id="teacher-analytics" style="padding-top: 100px; margin-top: -100px;"></div>
+    <section id="smart-classroom" class="section-container">
+      <div class="content-wrapper">
+        <h2 class="section-title neon-text scroll-reveal">Smart Classroom Hub</h2>
+        <p class="section-subtitle scroll-reveal">Collaborate, learn, assign, assess and communicate in one intelligent educational environment.</p>
+
+        <!-- Advanced Navigation Tabs -->
+        <div class="portal-tabs scroll-reveal" style="flex-wrap: wrap;">
+          <button class="portal-tab active" data-target="view-auth"><i data-lucide="lock"></i> Auth Portals</button>
+          <button class="portal-tab" data-target="view-student"><i data-lucide="graduation-cap"></i> Student Hub</button>
+          <button class="portal-tab" data-target="view-teacher"><i data-lucide="presentation"></i> Teacher Hub</button>
+          <button class="portal-tab" data-target="view-scholar"><i data-lucide="microscope"></i> Scholar Hub</button>
+          <button class="portal-tab" data-target="view-admin"><i data-lucide="shield"></i> Admin Hub</button>
+          <button class="portal-tab" data-target="view-live"><i data-lucide="video"></i> Live Class</button>
+          <button class="portal-tab" data-target="view-assignments"><i data-lucide="file-check-2"></i> Assignments</button>
+        </div>
+
+        <div class="portal-content-area scroll-reveal">
+          
+          <!-- 1. AUTHENTICATION PORTALS -->
+          <div class="portal-view active" id="view-auth">
+            <div class="dashboard-grid">
+              
+              <!-- Student Auth -->
+              <div class="dash-panel span-1 auth-card">
+                <div class="auth-icon"><i data-lucide="graduation-cap"></i></div>
+                <h3>Student Portal</h3>
+                <div class="input-group mt-20"><i data-lucide="mail"></i><input type="email" placeholder="Student ID / Email"></div>
+                <div class="input-group"><i data-lucide="key"></i><input type="password" placeholder="Password"></div>
+                <button class="btn-primary w-100 mt-10">Secure Login</button>
+                <div class="auth-links mt-10"><a href="#">Sign Up</a> | <a href="#">Forgot Password</a></div>
+              </div>
+
+              <!-- Teacher Auth -->
+              <div class="dash-panel span-1 auth-card">
+                <div class="auth-icon"><i data-lucide="presentation"></i></div>
+                <h3>Teacher Portal</h3>
+                <div class="input-group mt-20"><i data-lucide="mail"></i><input type="email" placeholder="Faculty Email"></div>
+                <div class="input-group"><i data-lucide="key"></i><input type="password" placeholder="Password"></div>
+                <button class="btn-primary w-100 mt-10">Secure Login</button>
+                <div class="auth-links mt-10"><a href="#">Sign Up</a> | <a href="#">Forgot Password</a></div>
+              </div>
+
+              <!-- Scholar Auth -->
+              <div class="dash-panel span-1 auth-card">
+                <div class="auth-icon"><i data-lucide="microscope"></i></div>
+                <h3>Scholar Portal</h3>
+                <div class="input-group mt-20"><i data-lucide="mail"></i><input type="email" placeholder="Researcher Email"></div>
+                <div class="input-group"><i data-lucide="key"></i><input type="password" placeholder="Password"></div>
+                <button class="btn-primary w-100 mt-10">Secure Login</button>
+                <div class="auth-links mt-10"><a href="#">Sign Up</a> | <a href="#">Forgot Password</a></div>
+              </div>
+
+              <!-- Admin Auth -->
+              <div class="dash-panel span-1 auth-card">
+                <div class="auth-icon"><i data-lucide="shield"></i></div>
+                <h3>Admin Portal</h3>
+                <div class="input-group mt-20"><i data-lucide="mail"></i><input type="email" placeholder="Admin Key"></div>
+                <div class="input-group"><i data-lucide="key"></i><input type="password" placeholder="Master Password"></div>
+                <button class="btn-primary w-100 mt-10">Secure Login</button>
+                <div class="auth-links mt-10"><a href="#">System Recovery</a></div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- 2. STUDENT WORKSPACE (MS Teams Style) -->
+          <div class="portal-view" id="view-student">
+            <div class="teams-layout">
+              <!-- Sidebar -->
+              <div class="teams-sidebar">
+                <div class="profile-img small"><img src="assets/media__1779355284467.jpg" alt="Student"></div>
+                <div class="teams-nav">
+                  <a href="#" class="active"><i data-lucide="activity"></i> Activity</a>
+                  <a href="#"><i data-lucide="message-square"></i> Chat</a>
+                  <a href="#"><i data-lucide="users"></i> Teams</a>
+                  <a href="#"><i data-lucide="calendar"></i> Calendar</a>
+                  <a href="#"><i data-lucide="folder"></i> Files</a>
+                </div>
+              </div>
+              <!-- Main Content -->
+              <div class="teams-main">
+                <div class="teams-header">
+                  <h3><i data-lucide="graduation-cap"></i> Alex Mercer - IGN-8472-X</h3>
+                  <div class="badges"><span class="badge"><i data-lucide="award"></i> Quantum Pioneer</span></div>
+                </div>
+                <div class="dashboard-grid mt-20" style="grid-template-columns: 1fr 1fr;">
+                  
+                  <div class="dash-panel">
+                    <h4>Upcoming Assignments</h4>
+                    <div class="assignment-list mt-10">
+                      <div class="assignment-card pending">
+                        <div class="assign-info"><h4>Physics: Wave Mechanics</h4><span class="text-red">Due: Tomorrow, 11:59 PM</span></div>
+                      </div>
+                      <div class="assignment-card submitted">
+                        <div class="assign-info"><h4>Chemistry: Organic Synth</h4><span class="text-green">Submitted</span></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="dash-panel">
+                    <h4>Recent Activity Timeline</h4>
+                    <div class="timeline mt-10">
+                      <p><i data-lucide="check-circle" class="text-green"></i> Graded: Math Quiz (95%)</p>
+                      <p><i data-lucide="video" class="text-cyan"></i> Attended: Bio Lab Lecture</p>
+                      <p><i data-lucide="bot" class="text-purple"></i> AI Tutor Session: Calculus</p>
+                    </div>
+                    <div class="tool-buttons mt-20">
+                      <button class="btn-primary w-100"><i data-lucide="bot"></i> Open AI Tutor</button>
+                      <button class="btn-ghost w-100"><i data-lucide="box"></i> 3D Learning</button>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. TEACHER WORKSPACE -->
+          <div class="portal-view" id="view-teacher">
+            <div class="teams-layout">
+              <div class="teams-sidebar">
+                <div class="profile-img small" style="border-color: #ff3366;"><i data-lucide="user" style="color:#fff; margin:15px;"></i></div>
+                <div class="teams-nav">
+                  <a href="#" class="active"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+                  <a href="#"><i data-lucide="users"></i> Classes</a>
+                  <a href="#"><i data-lucide="file-edit"></i> Gradebook</a>
+                  <a href="#"><i data-lucide="pie-chart"></i> Reports</a>
+                </div>
+              </div>
+              <div class="teams-main">
+                <div class="teams-header">
+                  <h3><i data-lucide="presentation"></i> Dr. Emily Chen - Command Center</h3>
+                </div>
+                <div class="dashboard-grid mt-20" style="grid-template-columns: 2fr 1fr;">
+                  
+                  <div class="dash-panel">
+                    <div class="dash-header"><h4><i data-lucide="users"></i> Class Management: AP Physics</h4></div>
+                    <div class="student-grid mt-10">
+                      <div class="student-mini-card">
+                        <img src="assets/media__1779355284467.jpg"> <span>Alex M. (92%)</span>
+                      </div>
+                      <div class="student-mini-card">
+                        <i data-lucide="user"></i> <span>Sarah J. (88%)</span>
+                      </div>
+                      <div class="student-mini-card">
+                        <i data-lucide="user"></i> <span>Mike C. (76%)</span> <i data-lucide="alert-circle" class="text-red"></i>
+                      </div>
+                    </div>
+                    <div class="tool-buttons mt-20">
+                      <button class="btn-primary"><i data-lucide="video"></i> Start Live Class</button>
+                      <button class="btn-ghost"><i data-lucide="file-plus"></i> Create Assignment</button>
+                    </div>
+                  </div>
+
+                  <div class="dash-panel">
+                    <div class="dash-header"><h4><i data-lucide="brain-circuit"></i> AI Performance Insights</h4></div>
+                    <div class="insight-box">
+                      <p class="text-red">> Alert: Mike C. struggling with Kinematics.</p>
+                      <button class="btn-ghost btn-small w-100 mt-10">Generate Remedial AI Quiz</button>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. LIVE VIRTUAL CLASSROOM (MS Teams Inspired) -->
+          <div class="portal-view" id="view-live">
+            <div class="live-meeting-layout">
+              
+              <!-- Main Stage (Teacher/Screen Share) -->
+              <div class="meeting-stage">
+                <div class="presentation-screen">
+                  <h2 class="text-cyan">Wave Mechanics & Interference</h2>
+                  <div class="wave-animation">
+                     <i data-lucide="activity" class="text-purple" style="width: 100px; height: 100px; animation: pulse 2s infinite;"></i>
+                  </div>
+                  <span class="live-badge"><span class="live-dot"></span> REC 12:45</span>
+                </div>
+                
+                <!-- Meeting Controls -->
+                <div class="meeting-controls">
+                  <button class="ctrl-btn"><i data-lucide="mic"></i></button>
+                  <button class="ctrl-btn"><i data-lucide="video"></i></button>
+                  <button class="ctrl-btn"><i data-lucide="monitor-up"></i></button>
+                  <button class="ctrl-btn text-yellow"><i data-lucide="hand"></i></button>
+                  <button class="ctrl-btn"><i data-lucide="smile"></i></button>
+                  <button class="ctrl-btn bg-red text-white"><i data-lucide="phone-off"></i></button>
+                </div>
+              </div>
+
+              <!-- Sidebar (Participants / Chat) -->
+              <div class="meeting-sidebar">
+                <div class="meeting-tabs">
+                  <span class="active">Participants (24)</span>
+                  <span>Chat</span>
+                </div>
+                <div class="participants-list">
+                  <div class="participant speaking">
+                    <i data-lucide="user"></i> Dr. Emily Chen (Host) <i data-lucide="mic" class="mic-icon text-cyan"></i>
+                  </div>
+                  <div class="participant hand-up">
+                    <img src="assets/media__1779355284467.jpg" style="width:24px; border-radius:50%;"> Alex Mercer <i data-lucide="hand" class="text-yellow"></i>
+                  </div>
+                  <div class="participant">
+                    <i data-lucide="user"></i> Sarah Jones <i data-lucide="mic-off"></i>
+                  </div>
+                </div>
+                <div class="whiteboard-access mt-20">
+                  <button class="btn-primary w-100"><i data-lucide="pen-tool"></i> Open Whiteboard</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- 5. ASSIGNMENT MANAGEMENT SYSTEM (Google Classroom Style) -->
+          <div class="portal-view" id="view-assignments">
+            <div class="classroom-layout">
+              <div class="class-banner">
+                <h2>Advanced Physics 401</h2>
+                <p>Class Code: PHY-401-X</p>
+              </div>
+              
+              <div class="dashboard-grid mt-20" style="grid-template-columns: 1fr 3fr;">
+                <div class="dash-panel">
+                  <h4>Upcoming</h4>
+                  <p class="text-cyan mt-10">Due Thursday</p>
+                  <p>Quantum Mechanics Lab Report</p>
+                  <button class="btn-ghost btn-small w-100 mt-10">View All</button>
+                </div>
+                
+                <div class="dash-panel">
+                  <div class="assignment-stream">
+                    <div class="stream-item">
+                      <div class="stream-icon bg-cyan"><i data-lucide="clipboard-list"></i></div>
+                      <div class="stream-content">
+                        <h4>Dr. Chen posted a new assignment: Quantum Mechanics Lab Report</h4>
+                        <p>Posted 2 hours ago</p>
+                        <div class="rubric-tag mt-10"><i data-lucide="file-text"></i> Rubric Attached: 50 Points</div>
+                      </div>
+                    </div>
+                    
+                    <div class="stream-item">
+                      <div class="stream-icon bg-purple"><i data-lucide="message-square"></i></div>
+                      <div class="stream-content">
+                        <h4>Dr. Chen posted a new announcement</h4>
+                        <p>"Don't forget to review the 3D Atomic models before the quiz!"</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. SCHOLAR WORKSPACE -->
+          <div class="portal-view" id="view-scholar">
+            <div class="dashboard-grid">
+              <div class="dash-panel span-2">
+                <div class="dash-header"><h3><i data-lucide="flask-round"></i> AI Research Workspace</h3></div>
+                <div class="exam-grid">
+                  <div class="exam-card">
+                    <i data-lucide="cpu" class="neon-cyan"></i>
+                    <h4>Robotics Integration</h4>
+                    <p>Status: Prototyping</p>
+                    <button class="btn-primary btn-small w-100">Open Collaboration Room</button>
+                  </div>
+                  <div class="exam-card">
+                    <i data-lucide="atom" class="neon-purple"></i>
+                    <h4>Nanotech Polymers</h4>
+                    <p>Status: Data Analysis via AI</p>
+                    <button class="btn-primary btn-small w-100">View Analytics</button>
+                  </div>
+                </div>
+              </div>
+              <div class="dash-panel span-2">
+                <div class="dash-header"><h3><i data-lucide="file-text"></i> Publication Tracking</h3></div>
+                <div class="perf-metrics">
+                  <div class="metric"><span class="metric-val text-cyan">12</span><span class="metric-label">Publications</span></div>
+                  <div class="metric"><span class="metric-val text-green">340</span><span class="metric-label">Citations</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. ADMIN CONTROL CENTER -->
+          <div class="portal-view" id="view-admin">
+            <div class="dashboard-grid">
+              <div class="dash-panel span-2">
+                <div class="dash-header"><h3><i data-lucide="server"></i> Platform Monitoring & Activity Logs</h3></div>
+                <div class="analytics-bars">
+                  <div class="bar-row"><span>Server Load</span><div class="bar-track"><div class="bar-fill cyan" style="width: 45%;"></div></div><span>45%</span></div>
+                  <div class="bar-row"><span>Storage</span><div class="bar-track"><div class="bar-fill purple" style="width: 78%;"></div></div><span>78%</span></div>
+                  <div class="bar-row"><span>AI Compute</span><div class="bar-track"><div class="bar-fill red" style="width: 92%;"></div></div><span>92%</span></div>
+                </div>
+              </div>
+              <div class="dash-panel span-2">
+                <div class="dash-header"><h3><i data-lucide="shield"></i> Access Control</h3></div>
+                <div class="tool-buttons mt-20">
+                  <button class="btn-primary w-100"><i data-lucide="user-plus"></i> Manage Users (2,610)</button>
+                  <button class="btn-ghost w-100"><i data-lucide="building"></i> Manage Institutions</button>
+                  <button class="btn-ghost w-100"><i data-lucide="shield-alert"></i> View AI Risk Detection Logs</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Horizontal Scroll Section (Pinned Container) -->
+    <div class="horizontal-scroll-container">
+      <div class="horizontal-track">
+
+        <!-- Panel 1: Neural Net -->
+        <section class="panel" id="specs">
+          <div class="panel-bg-overlay"></div>
+          <div class="panel-content">
+            <div class="panel-info">
+              <span class="section-num">01 / SPECIFICATION</span>
+              <h2 class="panel-heading">NEURAL SYNAPSE CORE</h2>
+              <p class="panel-text">
+                Equipped with synthetic synaptic grids modeled on biological neurotransmitters, running at sub-atomic speeds to achieve near-instantaneous decision-making pipelines.
+              </p>
+              <div class="tech-metrics">
+                <div class="metric-card">
+                  <div class="metric-val">1.2 PETAFLOPS</div>
+                  <div class="metric-name">PROCESSING SPEED</div>
+                </div>
+                <div class="metric-card">
+                  <div class="metric-val">10ms LATENCY</div>
+                  <div class="metric-name">SYNAPTIC DELAY</div>
+                </div>
+              </div>
+            </div>
+            <div class="hologram-viewer card-3d">
+              <div class="viewer-border"></div>
+              <div class="viewer-content">
+                <div class="grid-layer"></div>
+                <h3 class="viewer-title">// NEURAL_NET_ACTIVITY</h3>
+                <div class="cyber-graph">
+                  <div class="bar animate-bar" style="--height: 70%; --delay: 0.1s;"></div>
+                  <div class="bar animate-bar" style="--height: 45%; --delay: 0.3s;"></div>
+                  <div class="bar animate-bar" style="--height: 90%; --delay: 0.5s;"></div>
+                  <div class="bar animate-bar" style="--height: 60%; --delay: 0.2s;"></div>
+                  <div class="bar animate-bar" style="--height: 80%; --delay: 0.4s;"></div>
+                </div>
+                <div class="graph-status">
+                  <span>SPECTRUM ANALYZER</span>
+                  <span class="pulse-text text-cyan">GRID_OK</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel 2: Cyber Frame -->
+        <section class="panel" id="chassis">
+          <div class="panel-bg-overlay"></div>
+          <div class="panel-content">
+            <div class="panel-info">
+              <span class="section-num">02 / CHASSIS</span>
+              <h2 class="panel-heading">BIO-STEEL EXOSKELETON</h2>
+              <p class="panel-text">
+                Forged from carbon-nanotube weave overlays and titanium alloy plates, offering complete protection while retaining flexible, high-degree-of-freedom robotic movements.
+              </p>
+              <div class="tech-metrics">
+                <div class="metric-card">
+                  <div class="metric-val">340 kg</div>
+                  <div class="metric-name">TOTAL MASS</div>
+                </div>
+                <div class="metric-card">
+                  <div class="metric-val">9000 Nm</div>
+                  <div class="metric-name">TORQUE LIMIT</div>
+                </div>
+              </div>
+            </div>
+            <div class="hologram-viewer card-3d">
+              <div class="viewer-border"></div>
+              <div class="viewer-content frame-viewer">
+                <div class="hex-grid"></div>
+                <h3 class="viewer-title">// EXOSKELETAL_FRAME</h3>
+                <div class="wireframe-chassis">
+                  <!-- Wireframe visual -->
+                  <div class="chassis-core"></div>
+                  <div class="chassis-joint left"></div>
+                  <div class="chassis-joint right"></div>
+                </div>
+                <div class="graph-status">
+                  <span>ARMOR INTEGRITY</span>
+                  <span class="pulse-text text-red">100% MAXIMUM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Panel 3: Quantum Cores -->
+        <section class="panel" id="power">
+          <div class="panel-bg-overlay"></div>
+          <div class="panel-content">
+            <div class="panel-info">
+              <span class="section-num">03 / GENERATION</span>
+              <h2 class="panel-heading">QUANTUM FUSION CORE</h2>
+              <p class="panel-text">
+                Powering the entire unit with miniature sub-molecular fusion cells. Continuous energy flow, monitored by a cybernetic coolant regulator system.
+              </p>
+              <div class="tech-metrics">
+                <div class="metric-card">
+                  <div class="metric-val">98.4%</div>
+                  <div class="metric-name">FUSION YIELD</div>
+                </div>
+                <div class="metric-card">
+                  <div class="metric-val">100 YRS</div>
+                  <div class="metric-name">CORE LIFESPAN</div>
+                </div>
+              </div>
+            </div>
+            <div class="hologram-viewer card-3d">
+              <div class="viewer-border"></div>
+              <div class="viewer-content power-viewer">
+                <div class="core-plasma">
+                  <div class="plasma-ring ring-1"></div>
+                  <div class="plasma-ring ring-2"></div>
+                  <div class="plasma-ring ring-3"></div>
+                  <div class="plasma-glow"></div>
+                </div>
+                <h3 class="viewer-title">// FUSION_GRID_FEED</h3>
+                <div class="graph-status">
+                  <span>COOLANT FLOW</span>
+                  <span class="pulse-text text-cyan">STABLE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- Section 4: Calibration (Vertical Animations) -->
+    <section class="section calibration" id="calibration">
+      <div class="calibration-container">
+        <div class="calibration-info scroll-reveal">
+          <span class="cyber-badge red">CALIBRATION PROTOCOLS</span>
+          <h2 class="section-title">DIAGNOSTIC CALIBRATION</h2>
+          <p class="section-desc">
+            As the scroll position transitions, the 3D sub-elements auto-realign to execute mechanical testing. Observe the floating grid alignment coordinates.
+          </p>
+        </div>
+
+        <div class="calibration-cards">
+          <!-- Card 1 -->
+          <div class="calibration-card scroll-reveal">
+            <div class="card-num">01</div>
+            <div class="card-details">
+              <h4>OPTICAL CALIBRATION</h4>
+              <p>Calibrating multi-spectral light sensors, high-definition infrared, and lidar arrays.</p>
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill cyan" style="width: 89%;"></div>
+              </div>
+              <span class="progress-text">89% COMPLETED</span>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="calibration-card scroll-reveal">
+            <div class="card-num">02</div>
+            <div class="card-details">
+              <h4>HYDRAULIC ALIGNMENT</h4>
+              <p>Re-calibrating joint actuators, servo-motors, and fluid pressure feedback loops.</p>
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill red" style="width: 72%;"></div>
+              </div>
+              <span class="progress-text">72% COMPLETED</span>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="calibration-card scroll-reveal">
+            <div class="card-num">03</div>
+            <div class="card-details">
+              <h4>SYNAPTIC HANDSHAKE</h4>
+              <p>Running synthetic synaptic latency testing across decentralized processing nodes.</p>
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill cyan" style="width: 95%;"></div>
+              </div>
+              <span class="progress-text">95% COMPLETED</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Contact & Footer Section -->
+    <section id="contact" class="section-container footer-section">
+      <div class="content-wrapper">
+        <h2 class="section-title neon-text text-center scroll-reveal">Contact & Connect</h2>
+        <p class="section-subtitle text-center scroll-reveal">Reach out to the Ignite X team for collaborations, support and innovation opportunities.</p>
+        
+        <div class="dashboard-grid mt-40">
+          
+          <!-- Contact Card (Aranya Rath) -->
+          <div class="dash-panel span-1 scroll-reveal" style="text-align: center;">
+            <div class="profile-img" style="width: 100px; height: 100px; margin: 0 auto 20px; border: 2px solid #00f3ff; box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);">
+              <i data-lucide="user" style="width: 50px; height: 50px; margin-top: 20px; color: #fff;"></i>
+            </div>
+            <h3 style="font-size: 1.5rem; color: #fff;">Aranya Rath</h3>
+            <div class="badge mt-10" style="display: inline-block; background: rgba(0, 243, 255, 0.1); color: #00f3ff; border: 1px solid #00f3ff; padding: 5px 15px; border-radius: 20px;">Project Lead & System Architect</div>
+            
+            <div class="mt-30">
+              <a href="mailto:arjundutt01238@gmail.com" class="btn-primary w-100" style="text-decoration: none; display: flex; justify-content: center;"><i data-lucide="mail"></i> arjundutt01238@gmail.com</a>
+            </div>
+
+            <div class="social-links" style="justify-content: center; margin-top: 30px;">
+              <a href="#" class="social-icon"><i data-lucide="linkedin"></i></a>
+              <a href="#" class="social-icon"><i data-lucide="github"></i></a>
+              <a href="#" class="social-icon"><i data-lucide="instagram"></i></a>
+              <a href="#" class="social-icon"><i data-lucide="twitter"></i></a>
+            </div>
+          </div>
+
+          <!-- Contact Form -->
+          <div class="dash-panel span-2 scroll-reveal">
+            <h3 class="neon-text mb-20"><i data-lucide="send"></i> Transmit Message</h3>
+            <form class="contact-form" style="background: transparent; border: none; padding: 0;">
+              <div class="dashboard-grid" style="grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                <div class="input-group" style="margin: 0;">
+                  <i data-lucide="user"></i>
+                  <input type="text" placeholder="Full Name" required>
+                </div>
+                <div class="input-group" style="margin: 0;">
+                  <i data-lucide="mail"></i>
+                  <input type="email" placeholder="Email Address" required>
+                </div>
+              </div>
+              <div class="input-group" style="margin-bottom: 15px;">
+                <i data-lucide="tag"></i>
+                <input type="text" placeholder="Subject" required>
+              </div>
+              <div class="input-group" style="margin-bottom: 20px;">
+                <textarea placeholder="Message Content..." rows="5" required></textarea>
+              </div>
+              <div style="display: flex; gap: 15px;">
+                <button type="button" class="btn-primary" style="flex: 1;"><i data-lucide="send"></i> Send Message</button>
+                <button type="reset" class="btn-ghost" style="flex: 1;"><i data-lucide="trash-2"></i> Clear Form</button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+
+        <!-- Footer Content -->
+        <div class="footer-bottom mt-40" style="display: flex; justify-content: space-between; align-items: flex-start; border-top: 1px solid rgba(0, 243, 255, 0.2); padding-top: 40px; flex-wrap: wrap; gap: 40px;">
+          
+          <div class="footer-brand" style="flex: 1; min-width: 250px;">
+            <div class="logo">
+              <div class="logo-icon-wrapper" style="width: 40px; height: 40px;">
+                <svg viewBox="0 0 100 100" class="logo-icon">
+                  <circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="4" fill="none" />
+                  <path d="M50,15 A35,35 0 0,1 85,50 A35,35 0 0,1 50,85 A35,35 0 0,1 15,50" stroke="currentColor" stroke-width="6" stroke-dasharray="10 15" fill="none" />
+                  <polygon points="50,35 63,57 37,57" fill="currentColor" />
+                </svg>
+              </div>
+              <span class="logo-text" style="font-size: 1.5rem;">IGNITE X</span>
+            </div>
+            <p class="mt-10 text-cyan">AI-Powered Immersive Educational Ecosystem</p>
+            <p class="mt-20" style="color: #666;">&copy; 2026 Ignite X. All Rights Reserved.</p>
+          </div>
+
+          <div class="footer-links" style="flex: 1; min-width: 250px;">
+            <h4 style="color: #fff; margin-bottom: 15px;">Quick Links</h4>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+              <a href="#hero">Home</a>
+              <a href="#ai-tutor">AI Tutor</a>
+              <a href="#virtual-labs">Virtual Labs</a>
+              <a href="#3d-learning">3D Learning</a>
+              <a href="#assessments">Assessment Center</a>
+              <a href="#teacher-analytics">Teacher Analytics</a>
+              <a href="#smart-classroom">Smart Classroom</a>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Virtual Lab Modal Overlay -->
+  <div class="lab-modal-overlay" id="lab-modal">
+    <div class="lab-modal-content">
+      <button class="modal-close-btn" id="close-modal"><i data-lucide="x"></i></button>
+      
+      <div class="modal-hologram-bg">
+        <div class="holo-grid"></div>
+        <div class="holo-scanline"></div>
+      </div>
+      
+      <div class="modal-header">
+        <div class="modal-icon"><i data-lucide="atom" id="modal-dynamic-icon"></i></div>
+        <h2 class="modal-title" id="modal-title">Laboratory Overview</h2>
+      </div>
+      
+      <div class="modal-body" id="modal-body">
+        <!-- Content injected via JS -->
+      </div>
+      
+      <div class="modal-footer">
+        <button class="btn-primary start-experiment-btn">INITIALIZE SIMULATION</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GSAP and ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollToPlugin.min.js"></script>
+  <!-- Three.js and OrbitControls -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Custom JS -->
+  <script src="main.js"></script>
+</body>
+</html>
